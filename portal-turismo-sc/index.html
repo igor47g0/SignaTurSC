@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Portal de Turismo de Santa Catarina em modo escuro Obsidian & Gold responsivo com Bootstrap 5.0.">
+  <title> SignaTurSC — Portal de Turismo de Santa Catarina</title>
+
+  <!-- Google Fonts: Syne (Display) & DM Sans (Corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.0.2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Estilos personalizados (Obsidian & Gold Dark Mode) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-dark-deep text-light">
+
+  <!-- =========================================================
+       1. NAVBAR (Logo, Nome do Portal, Menu Responsivo)
+       ========================================================= -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark glass-nav border-bottom border-dark-subtle py-2" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#inicio">
+          <span class="brand-logo d-inline-flex align-items-center justify-content-center rounded-circle">
+            <i class="bi bi-compass-fill"></i>
+          </span>
+          <span class="brand-text">
+            Signa<span class="text-accent">TurSC</span>
+          </span>
+        </a>
+
+        <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Alternar menu de navegação">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" href="#inicio">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#destinos">Destinos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#videos">Vídeos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#informacoes">Informações</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contato">Contato</a>
+            </li>
+          </ul>
+
+          <div class="d-grid d-lg-block mt-2 mt-lg-0">
+            <button type="button" class="btn btn-accent btn-sm px-3 py-2 rounded-pill" data-bs-toggle="modal" data-bs-target="#modalContato">
+              <i class="bi bi-chat-dots-fill me-1"></i>Solicitar Informações
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. CARROSSEL DE DESTAQUES (Mínimo 4 slides com imagem, título e descrição)
+         ========================================================= -->
+    <section id="inicio" class="hero-wrapper">
+      <div class="container">
+        <div id="carouselDestaques" class="carousel slide carousel-fade hero-frame" data-bs-ride="carousel" data-bs-interval="5500">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselDestaques" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: Praia do Rosa"></button>
+            <button type="button" data-bs-target="#carouselDestaques" data-bs-slide-to="1" aria-label="Slide 2: Beto Carrero World"></button>
+            <button type="button" data-bs-target="#carouselDestaques" data-bs-slide-to="2" aria-label="Slide 3: Serra do Rio do Rastro"></button>
+            <button type="button" data-bs-target="#carouselDestaques" data-bs-slide-to="3" aria-label="Slide 4: Balneário Camboriú"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Praia_do_Rosa.jpg?width=1400"
+                class="d-block w-100 hero-img"
+                alt="Vista panorâmica da Praia do Rosa em Imbituba, Santa Catarina"
+                data-fallback-title="Praia do Rosa — Imbituba"
+              >
+              <div class="carousel-overlay"></div>
+              <div class="carousel-caption hero-caption text-start">
+                <span class="badge bg-accent-soft text-accent mb-2 px-3 py-2 rounded-pill">
+                  <i class="bi bi-water me-1"></i>Litoral Sul Catarinense
+                </span>
+                <h1 class="display-5 fw-bold mb-2">Praia do Rosa</h1>
+                <p class="lead mb-3 caption-desc">
+                  Enseada preservada em Imbituba, famosa pelas trilhas ecológicas, ondas perfeitas para o surfe e avistamento de baleias-francas.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="#destinos" class="btn btn-accent rounded-pill px-4">
+                    Explorar Destinos <i class="bi bi-arrow-down-right ms-1"></i>
+                  </a>
+                  <button type="button" class="btn btn-outline-light rounded-pill px-4 btn-saiba-mais" data-destino-id="praia-do-rosa">
+                    Ver Detalhes
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Castelo_das_Na%C3%A7%C3%B5es_no_Beto_Carrero_World,_Penha_SC.JPG?width=1400"
+                class="d-block w-100 hero-img"
+                alt="Castelo das Nações na entrada do Beto Carrero World em Penha, Santa Catarina"
+                data-fallback-title="Beto Carrero World — Penha"
+              >
+              <div class="carousel-overlay"></div>
+              <div class="carousel-caption hero-caption text-start">
+                <span class="badge bg-accent-soft text-accent mb-2 px-3 py-2 rounded-pill">
+                  <i class="bi bi-stars me-1"></i>Parque Temático
+                </span>
+                <h2 class="display-5 fw-bold mb-2">Beto Carrero World</h2>
+                <p class="lead mb-3 caption-desc">
+                  O maior parque temático da América Latina, em Penha, reunindo montanhas-russas radicais, espetáculos ao vivo e áreas temáticas para toda a família.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="#destinos" class="btn btn-accent rounded-pill px-4">
+                    Explorar Destinos <i class="bi bi-arrow-down-right ms-1"></i>
+                  </a>
+                  <button type="button" class="btn btn-outline-light rounded-pill px-4 btn-saiba-mais" data-destino-id="beto-carrero">
+                    Ver Detalhes
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Subindo_a_Serra_do_Rio_do_Rastro.jpg?width=1400"
+                class="d-block w-100 hero-img"
+                alt="Curvas iluminadas da Serra do Rio do Rastro em Santa Catarina"
+                data-fallback-title="Serra do Rio do Rastro"
+              >
+              <div class="carousel-overlay"></div>
+              <div class="carousel-caption hero-caption text-start">
+                <span class="badge bg-accent-soft text-accent mb-2 px-3 py-2 rounded-pill">
+                  <i class="bi bi-geo-fill me-1"></i>Serra Catarinense
+                </span>
+                <h2 class="display-5 fw-bold mb-2">Serra do Rio do Rastro</h2>
+                <p class="lead mb-3 caption-desc">
+                  Uma das estradas mais impressionantes do mundo, ligando o litoral ao planalto serrano com mirantes a mais de 1.400 metros de altitude.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="#destinos" class="btn btn-accent rounded-pill px-4">
+                    Explorar Destinos <i class="bi bi-arrow-down-right ms-1"></i>
+                  </a>
+                  <button type="button" class="btn btn-outline-light rounded-pill px-4 btn-saiba-mais" data-destino-id="serra-rio-rastro">
+                    Ver Detalhes
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="carousel-item">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Vista_panor%C3%A2mica_de_Balne%C3%A1rio_Cambori%C3%BA_SC_a_partir_do_Parque_Unipraias.JPG?width=1400"
+                class="d-block w-100 hero-img"
+                alt="Vista panorâmica da orla de Balneário Camboriú a partir do Parque Unipraias"
+                data-fallback-title="Balneário Camboriú — Litoral Norte"
+              >
+              <div class="carousel-overlay"></div>
+              <div class="carousel-caption hero-caption text-start">
+                <span class="badge bg-accent-soft text-accent mb-2 px-3 py-2 rounded-pill">
+                  <i class="bi bi-building me-1"></i>Litoral Norte
+                </span>
+                <h2 class="display-5 fw-bold mb-2">Balneário Camboriú</h2>
+                <p class="lead mb-3 caption-desc">
+                  Skyline icônico à beira-mar, passeios de teleférico no Parque Unipraias, roda-gigante e gastronomia sofisticada o ano inteiro.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="#destinos" class="btn btn-accent rounded-pill px-4">
+                    Explorar Destinos <i class="bi bi-arrow-down-right ms-1"></i>
+                  </a>
+                  <button type="button" class="btn btn-outline-light rounded-pill px-4 btn-saiba-mais" data-destino-id="balneario-camboriu">
+                    Ver Detalhes
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselDestaques" data-bs-slide="prev" aria-label="Slide anterior">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselDestaques" data-bs-slide="next" aria-label="Próximo slide">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de métricas em cards -->
+    <section class="py-3">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-6 col-md-3">
+            <div class="stat-card p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-tsunami fs-3 text-accent"></i>
+              <div>
+                <span class="d-block fs-5 fw-bold">500+ km</span>
+                <small class="text-secondary">De litoral e praias</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-compass fs-3 text-teal"></i>
+              <div>
+                <span class="d-block fs-5 fw-bold">1.822 m</span>
+                <small class="text-secondary">Altitude na Serra</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-map fs-3 text-accent"></i>
+              <div>
+                <span class="d-block fs-5 fw-bold">8 Destinos</span>
+                <small class="text-secondary">Guia selecionado</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-sun fs-3 text-teal"></i>
+              <div>
+                <span class="d-block fs-5 fw-bold">4 Estações</span>
+                <small class="text-secondary">Turismo o ano todo</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. CARDS DOS DESTINOS TURÍSTICOS (Pelo menos 6 cards — 8 incluídos)
+         ========================================================= -->
+    <section id="destinos" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end mb-4 gap-3">
+          <div>
+            <span class="section-kicker mb-2">Curadoria Santa Catarina</span>
+            <h2 class="fw-bold mb-1">Destinos Turísticos em Destaque</h2>
+            <p class="text-secondary mb-0">Explore praias, serras, parques e cultura. Clique em <strong>Saiba Mais</strong> para abrir os detalhes completos.</p>
+          </div>
+
+          <!-- Filtro responsivo por categoria -->
+          <div class="btn-group flex-wrap" role="group" aria-label="Filtrar destinos por tipo">
+            <button type="button" class="btn btn-outline-accent btn-sm active" data-filter="todos">Todos</button>
+            <button type="button" class="btn btn-outline-accent btn-sm" data-filter="Praia">Praia</button>
+            <button type="button" class="btn btn-outline-accent btn-sm" data-filter="Serra">Serra</button>
+            <button type="button" class="btn btn-outline-accent btn-sm" data-filter="Parque">Parque</button>
+            <button type="button" class="btn btn-outline-accent btn-sm" data-filter="Cultura">Cultura</button>
+          </div>
+        </div>
+
+        <div class="row g-4" id="cardsDestinos">
+          <!-- Card 1: Praia do Rosa -->
+          <div class="col-12 col-sm-6 col-lg-3 destino-col" data-tipo="Praia">
+            <article class="card h-100 destination-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Praia_do_Rosa.jpg?width=800"
+                  class="card-img-top"
+                  alt="Praia do Rosa em Imbituba"
+                  data-fallback-title="Praia do Rosa"
+                >
+                <span class="badge category-badge">Praia</span>
+                <span class="rating-badge"><i class="bi bi-star-fill text-warning me-1"></i>9,5</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold mb-1">Praia do Rosa</h3>
+                <p class="text-teal small mb-2 fw-medium"><i class="bi bi-geo-alt-fill me-1"></i>Imbituba</p>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Baía em forma de meia-lua cercada por morros verdes, ideal para surfe, trilhas e observação de baleias.
+                </p>
+                <button type="button" class="btn btn-outline-accent w-100 mt-3 rounded-pill btn-saiba-mais" data-destino-id="praia-do-rosa">
+                  <i class="bi bi-arrow-up-right-circle me-1"></i>Saiba Mais
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2: Beto Carrero World -->
+          <div class="col-12 col-sm-6 col-lg-3 destino-col" data-tipo="Parque">
+            <article class="card h-100 destination-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Castelo_das_Na%C3%A7%C3%B5es_no_Beto_Carrero_World,_Penha_SC.JPG?width=800"
+                  class="card-img-top"
+                  alt="Beto Carrero World em Penha"
+                  data-fallback-title="Beto Carrero World"
+                >
+                <span class="badge category-badge">Parque</span>
+                <span class="rating-badge"><i class="bi bi-star-fill text-warning me-1"></i>9,7</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold mb-1">Beto Carrero World</h3>
+                <p class="text-teal small mb-2 fw-medium"><i class="bi bi-geo-alt-fill me-1"></i>Penha</p>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Maior parque temático da América Latina, com atrações radicais, shows premiados e áreas temáticas.
+                </p>
+                <button type="button" class="btn btn-outline-accent w-100 mt-3 rounded-pill btn-saiba-mais" data-destino-id="beto-carrero">
+                  <i class="bi bi-arrow-up-right-circle me-1"></i>Saiba Mais
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 3: Serra do Rio do Rastro -->
+          <div class="col-12 col-sm-6 col-lg-3 destino-col" data-tipo="Serra">
+            <article class="card h-100 destination-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Subindo_a_Serra_do_Rio_do_Rastro.jpg?width=800"
+                  class="card-img-top"
+                  alt="Serra do Rio do Rastro em Bom Jardim da Serra"
+                  data-fallback-title="Serra do Rio do Rastro"
+                >
+                <span class="badge category-badge">Serra</span>
+                <span class="rating-badge"><i class="bi bi-star-fill text-warning me-1"></i>9,8</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold mb-1">Serra do Rio do Rastro</h3>
+                <p class="text-teal small mb-2 fw-medium"><i class="bi bi-geo-alt-fill me-1"></i>Bom Jardim da Serra</p>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Rodovia cênica com 284 curvas, mirantes acima das nuvens, cânions imponentes e clima de montanha.
+                </p>
+                <button type="button" class="btn btn-outline-accent w-100 mt-3 rounded-pill btn-saiba-mais" data-destino-id="serra-rio-rastro">
+                  <i class="bi bi-arrow-up-right-circle me-1"></i>Saiba Mais
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 4: Balneário Camboriú -->
+          <div class="col-12 col-sm-6 col-lg-3 destino-col" data-tipo="Praia">
+            <article class="card h-100 destination-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Vista_panor%C3%A2mica_de_Balne%C3%A1rio_Cambori%C3%BA_SC_a_partir_do_Parque_Unipraias.JPG?width=800"
+                  class="card-img-top"
+                  alt="Balneário Camboriú visto do Parque Unipraias"
+                  data-fallback-title="Balneário Camboriú"
+                >
+                <span class="badge category-badge">Praia</span>
+                <span class="rating-badge"><i class="bi bi-star-fill text-warning me-1"></i>9,3</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold mb-1">Balneário Camboriú</h3>
+                <p class="text-teal small mb-2 fw-medium"><i class="bi bi-geo-alt-fill me-1"></i>Balneário Camboriú</p>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Metrópole praiana famosa pelos arranha-céus, bondinhos aéreos do Unipraias e praia de Laranjeiras.
+                </p>
+                <button type="button" class="btn btn-outline-accent w-100 mt-3 rounded-pill btn-saiba-mais" data-destino-id="balneario-camboriu">
+                  <i class="bi bi-arrow-up-right-circle me-1"></i>Saiba Mais
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 5: Florianópolis -->
+          <div class="col-12 col-sm-6 col-lg-3 destino-col" data-tipo="Praia">
+            <article class="card h-100 destination-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_Hercilio_Luz_-_Florianopolis_-_Santa_Catarina.jpg?width=800"
+                  class="card-img-top"
+                  alt="Ponte Hercílio Luz em Florianópolis"
+                  data-fallback-title="Florianópolis"
+                >
+                <span class="badge category-badge">Praia</span>
+                <span class="rating-badge"><i class="bi bi-star-fill text-warning me-1"></i>9,6</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold mb-1">Ilha da Magia</h3>
+                <p class="text-teal small mb-2 fw-medium"><i class="bi bi-geo-alt-fill me-1"></i>Florianópolis</p>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Capital catarinense com 42 praias, dunas da Joaquina, Lagoa da Conceição e a histórica Ponte Hercílio Luz.
+                </p>
+                <button type="button" class="btn btn-outline-accent w-100 mt-3 rounded-pill btn-saiba-mais" data-destino-id="florianopolis">
+                  <i class="bi bi-arrow-up-right-circle me-1"></i>Saiba Mais
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 6: Blumenau -->
+          <div class="col-12 col-sm-6 col-lg-3 destino-col" data-tipo="Cultura">
+            <article class="card h-100 destination-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Foto_a%C3%A9rea_Blumenau.jpg?width=800"
+                  class="card-img-top"
+                  alt="Vista aérea de Blumenau"
+                  data-fallback-title="Blumenau"
+                >
+                <span class="badge category-badge">Cultura</span>
+                <span class="rating-badge"><i class="bi bi-star-fill text-warning me-1"></i>9,2</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold mb-1">Vila Germânica</h3>
+                <p class="text-teal small mb-2 fw-medium"><i class="bi bi-geo-alt-fill me-1"></i>Blumenau</p>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Coração do Vale Europeu, reconhecido pela arquitetura enxaimel, cervejarias artesanais e a tradicional Oktoberfest.
+                </p>
+                <button type="button" class="btn btn-outline-accent w-100 mt-3 rounded-pill btn-saiba-mais" data-destino-id="blumenau">
+                  <i class="bi bi-arrow-up-right-circle me-1"></i>Saiba Mais
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 7: Urubici -->
+          <div class="col-12 col-sm-6 col-lg-3 destino-col" data-tipo="Serra">
+            <article class="card h-100 destination-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Urubici_SC_Brasil_-_Portal_da_Cidade_-_panoramio.jpg?width=800"
+                  class="card-img-top"
+                  alt="Portal da cidade de Urubici na Serra Catarinense"
+                  data-fallback-title="Urubici"
+                >
+                <span class="badge category-badge">Serra</span>
+                <span class="rating-badge"><i class="bi bi-star-fill text-warning me-1"></i>9,6</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold mb-1">Morro da Igreja</h3>
+                <p class="text-teal small mb-2 fw-medium"><i class="bi bi-geo-alt-fill me-1"></i>Urubici</p>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Um dos lugares mais frios do Brasil, lar da Pedra Furada, Cascata Véu de Noiva e Serra do Corvo Branco.
+                </p>
+                <button type="button" class="btn btn-outline-accent w-100 mt-3 rounded-pill btn-saiba-mais" data-destino-id="urubici">
+                  <i class="bi bi-arrow-up-right-circle me-1"></i>Saiba Mais
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 8: Bombinhas -->
+          <div class="col-12 col-sm-6 col-lg-3 destino-col" data-tipo="Praia">
+            <article class="card h-100 destination-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Bombinhas_-_SC_01.jpg?width=800"
+                  class="card-img-top"
+                  alt="Águas cristalinas de Bombinhas em Santa Catarina"
+                  data-fallback-title="Bombinhas"
+                >
+                <span class="badge category-badge">Praia</span>
+                <span class="rating-badge"><i class="bi bi-star-fill text-warning me-1"></i>9,4</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold mb-1">Praia de Bombinhas</h3>
+                <p class="text-teal small mb-2 fw-medium"><i class="bi bi-geo-alt-fill me-1"></i>Bombinhas</p>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Capital do mergulho ecológico, com águas azul-turquesa, piscinas naturais na Sepultura e mirante Eco 360°.
+                </p>
+                <button type="button" class="btn btn-outline-accent w-100 mt-3 rounded-pill btn-saiba-mais" data-destino-id="bombinhas">
+                  <i class="bi bi-arrow-up-right-circle me-1"></i>Saiba Mais
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SEÇÃO DE VÍDEOS (Pelo menos 3 vídeos do YouTube responsivos)
+         ========================================================= -->
+    <section id="videos" class="py-5 bg-dark-surface border-top border-bottom border-dark-subtle">
+      <div class="container">
+        <div class="mb-4">
+          <span class="section-kicker mb-2">Cinema &amp; Roteiros</span>
+          <h2 class="fw-bold mb-1">Vídeos sobre Santa Catarina</h2>
+          <p class="text-secondary mb-0">Assista diretamente aqui na página sem sair do site, com player responsivo Bootstrap.</p>
+        </div>
+
+        <!-- Aviso exibido automaticamente apenas se aberto via file:// -->
+        <div id="avisoFileProtocol" class="alert alert-warning d-none mb-4" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          <strong>Modo arquivo local (<code>file://</code>) detectado:</strong> por política de segurança do YouTube (Erro 153), vídeos incorporados precisam ser abertos via servidor local (<code>http://localhost</code>) para rodar dentro da página. Dê um duplo clique em <strong><code>abrir-site.bat</code></strong> na pasta do projeto ou use o preview do editor (<code>localhost</code>).
+        </div>
+
+        <div class="row g-4">
+          <!-- Vídeo 1 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 video-card">
+              <div class="ratio ratio-16x9">
+                <iframe
+                  src="https://www.youtube.com/embed/RQA2SYrhwQc?rel=0"
+                  title="Turismo em Santa Catarina — Top 10 Lugares"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <span class="badge bg-accent-soft text-accent mb-2 rounded-pill">Roteiro Geral</span>
+                <h3 class="h5 card-title fw-bold">Turismo em Santa Catarina</h3>
+                <p class="card-text text-secondary small mb-0">
+                  Um panorama completo dos principais pontos turísticos que fazem do estado um dos destinos mais visitados do Brasil.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vídeo 2 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 video-card">
+              <div class="ratio ratio-16x9">
+                <iframe
+                  src="https://www.youtube.com/embed/PWiU7HenHHo?rel=0"
+                  title="Praias de Santa Catarina — Top 10"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <span class="badge bg-accent-soft text-accent mb-2 rounded-pill">Litoral</span>
+                <h3 class="h5 card-title fw-bold">Praias de Santa Catarina</h3>
+                <p class="card-text text-secondary small mb-0">
+                  Conheça as praias mais paradisíacas do litoral catarinense, de águas calmas para família até picos de surfe internacional.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vídeo 3 -->
+          <div class="col-12 col-md-12 col-lg-4">
+            <div class="card h-100 video-card">
+              <div class="ratio ratio-16x9">
+                <iframe
+                  src="https://www.youtube.com/embed/r7pduoRKYZg?rel=0"
+                  title="Florianópolis e Ilha de Santa Catarina"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <span class="badge bg-accent-soft text-accent mb-2 rounded-pill">Capital &amp; Litoral</span>
+                <h3 class="h5 card-title fw-bold">Florianópolis — Santa Catarina</h3>
+                <p class="card-text text-secondary small mb-0">
+                  Roteiro completo pela Ilha da Magia, destacando praias, mirantes, gastronomia e atrações imperdíveis do estado.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. TABELA DE COMPARAÇÃO DOS DESTINOS (Mínimo 8 registros, table-striped, table-hover, table-responsive)
+         ========================================================= -->
+    <section id="informacoes" class="py-5">
+      <div class="container">
+        <div class="mb-4">
+          <span class="section-kicker mb-2">Comparativo Oficial</span>
+          <h2 class="fw-bold mb-1">Tabela de Comparação dos Destinos</h2>
+          <p class="text-secondary mb-0">Compare cidade, tipo de atração e avaliação média dos visitantes em uma tabela responsiva.</p>
+        </div>
+
+        <div class="card overflow-hidden table-card">
+          <div class="table-responsive">
+            <table class="table table-dark table-striped table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Destino</th>
+                  <th scope="col">Cidade</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col" class="text-center">Nota</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-semibold">Praia do Rosa</td>
+                  <td>Imbituba</td>
+                  <td><span class="badge rounded-pill bg-info text-dark">Praia</span></td>
+                  <td class="text-center fw-bold text-warning">9,5</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Beto Carrero World</td>
+                  <td>Penha</td>
+                  <td><span class="badge rounded-pill bg-primary">Parque</span></td>
+                  <td class="text-center fw-bold text-warning">9,7</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Serra do Rio do Rastro</td>
+                  <td>Bom Jardim da Serra</td>
+                  <td><span class="badge rounded-pill bg-success">Serra</span></td>
+                  <td class="text-center fw-bold text-warning">9,8</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Balneário Camboriú</td>
+                  <td>Balneário Camboriú</td>
+                  <td><span class="badge rounded-pill bg-info text-dark">Praia</span></td>
+                  <td class="text-center fw-bold text-warning">9,3</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Ilha da Magia (Joaquina / Lagoa)</td>
+                  <td>Florianópolis</td>
+                  <td><span class="badge rounded-pill bg-info text-dark">Praia</span></td>
+                  <td class="text-center fw-bold text-warning">9,6</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Parque Vila Germânica</td>
+                  <td>Blumenau</td>
+                  <td><span class="badge rounded-pill bg-secondary">Cultura</span></td>
+                  <td class="text-center fw-bold text-warning">9,2</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Morro da Igreja e Pedra Furada</td>
+                  <td>Urubici</td>
+                  <td><span class="badge rounded-pill bg-success">Serra</span></td>
+                  <td class="text-center fw-bold text-warning">9,6</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Praia de Bombinhas e Sepultura</td>
+                  <td>Bombinhas</td>
+                  <td><span class="badge rounded-pill bg-info text-dark">Praia</span></td>
+                  <td class="text-center fw-bold text-warning">9,4</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Cânion do Funil</td>
+                  <td>Bom Jardim da Serra</td>
+                  <td><span class="badge rounded-pill bg-success">Serra</span></td>
+                  <td class="text-center fw-bold text-warning">9,4</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Parque Unipraias</td>
+                  <td>Balneário Camboriú</td>
+                  <td><span class="badge rounded-pill bg-primary">Parque</span></td>
+                  <td class="text-center fw-bold text-warning">9,3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. SEÇÃO & MODAL DE CONTATO (Botão "Solicitar Informações")
+         ========================================================= -->
+    <section id="contato" class="py-5 bg-dark-surface border-top border-dark-subtle">
+      <div class="container">
+        <div class="cta-box p-4 p-md-5 rounded-3 text-center text-md-start">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="badge bg-accent-soft text-accent mb-2 px-3 py-2 rounded-pill">
+                <i class="bi bi-headset me-1"></i>Atendimento ao Turista
+              </span>
+              <h2 class="fw-bold mb-2">Planejando sua viagem para Santa Catarina?</h2>
+              <p class="text-secondary mb-0">
+                Receba dicas personalizadas de hospedagem, rotas, épocas ideais e atrações conforme o destino escolhido.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <button type="button" class="btn btn-accent btn-lg px-4 rounded-pill" data-bs-toggle="modal" data-bs-target="#modalContato">
+                <i class="bi bi-envelope-paper-fill me-2"></i>Solicitar Informações
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. RODAPÉ (Autor, Curso, Ano atual, Redes sociais com ícones Bootstrap)
+       ========================================================= -->
+  <footer class="footer-dark py-5 border-top border-dark-subtle">
+    <div class="container">
+      <div class="row gy-4 align-items-center">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-logo d-inline-flex align-items-center justify-content-center rounded-circle">
+              <i class="bi bi-compass-fill"></i>
+            </span>
+            <span class="fw-bold fs-5">Signa<span class="text-accent">TurSC</span></span>
+          </div>
+          <p class="mb-1 text-secondary small">
+            <strong>Autor do projeto:</strong> Igor <span class="text-muted">(Igor Gomes dos Santos)</span>
+          </p>
+          <p class="mb-1 text-secondary small">
+            <strong>Curso:</strong> Desenvolvimento de Sistemas / Projetos Web — Senac SC
+          </p>
+          <p class="mb-0 text-secondary small">
+            <strong>Ano:</strong> <span id="anoAtual">2026</span> — Todos os direitos reservados.
+          </p>
+        </div>
+
+        <div class="col-md-6 text-md-end">
+          <p class="text-secondary small fw-semibold mb-2">Redes Sociais</p>
+          <div class="d-inline-flex gap-2 social-links">
+            <a href="#contato" class="btn btn-outline-secondary rounded-circle social-btn" aria-label="Instagram" title="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="#videos" class="btn btn-outline-secondary rounded-circle social-btn" aria-label="YouTube" title="YouTube">
+              <i class="bi bi-youtube"></i>
+            </a>
+            <a href="#inicio" class="btn btn-outline-secondary rounded-circle social-btn" aria-label="Facebook" title="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="#contato" class="btn btn-outline-secondary rounded-circle social-btn" aria-label="WhatsApp" title="WhatsApp">
+              <i class="bi bi-whatsapp"></i>
+            </a>
+            <a href="#informacoes" class="btn btn-outline-secondary rounded-circle social-btn" aria-label="LinkedIn" title="LinkedIn">
+              <i class="bi bi-linkedin"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       4. MODAL DE INFORMAÇÕES (Aberto ao clicar em "Saiba Mais")
+       ========================================================= -->
+  <div class="modal fade" id="modalInformacoes" tabindex="-1" aria-labelledby="modalInfoTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content text-light">
+        <div class="modal-header border-dark-subtle">
+          <div>
+            <span id="modalInfoCidade" class="badge bg-accent-soft text-accent mb-1 rounded-pill">Cidade</span>
+            <h3 class="modal-title fs-4 fw-bold" id="modalInfoTitulo">Nome do Destino</h3>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+
+        <div class="modal-body">
+          <img id="modalInfoImagem" src="" alt="" class="img-fluid rounded-3 w-100 mb-4 modal-hero-img">
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <div class="info-tile p-3 rounded-3 border border-dark-subtle h-100">
+                <small class="text-accent fw-semibold d-block mb-1">
+                  <i class="bi bi-calendar-check me-1"></i>Melhor época para visitação
+                </small>
+                <p id="modalInfoEpoca" class="mb-0 small text-light"></p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-tile p-3 rounded-3 border border-dark-subtle h-100">
+                <small class="text-accent fw-semibold d-block mb-1">
+                  <i class="bi bi-ticket-perforated me-1"></i>Valor médio de entrada
+                </small>
+                <p id="modalInfoValor" class="mb-0 small text-light"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h4 class="h6 fw-bold text-accent mb-2">
+              <i class="bi bi-book-half me-1"></i>História do local
+            </h4>
+            <p id="modalInfoHistoria" class="text-secondary mb-0"></p>
+          </div>
+
+          <div>
+            <h4 class="h6 fw-bold text-accent mb-2">
+              <i class="bi bi-star-fill me-1"></i>Principais atrações
+            </h4>
+            <ul id="modalInfoAtracoes" class="list-group list-group-flush rounded-3 border border-dark-subtle"></ul>
+          </div>
+        </div>
+
+        <div class="modal-footer border-dark-subtle">
+          <button type="button" class="btn btn-outline-accent rounded-pill" id="btnInteresseDestino">
+            <i class="bi bi-envelope me-1"></i>Solicitar Informações deste Destino
+          </button>
+          <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. MODAL DE CONTATO (Formulário: Nome, E-mail, Telefone, Destino de interesse, Mensagem; Enviar / Cancelar)
+       ========================================================= -->
+  <div class="modal fade" id="modalContato" tabindex="-1" aria-labelledby="modalContatoTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-light">
+        <div class="modal-header border-dark-subtle">
+          <h3 class="modal-title fs-5 fw-bold" id="modalContatoTitulo">
+            <i class="bi bi-send-check-fill text-accent me-2"></i>Solicitar Informações
+          </h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cancelar"></button>
+        </div>
+
+        <form id="formContato" novalidate>
+          <div class="modal-body">
+            <div id="contatoFeedback" class="alert alert-success d-none" role="alert">
+              <i class="bi bi-check-circle-fill me-2"></i>Solicitação enviada com sucesso! Em breve retornaremos com as informações do seu roteiro.
+            </div>
+
+            <div class="mb-3">
+              <label for="contatoNome" class="form-label small fw-semibold">Nome</label>
+              <input type="text" class="form-control" id="contatoNome" placeholder="Digite seu nome completo" required>
+              <div class="invalid-feedback">Por favor, informe seu nome.</div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="contatoEmail" class="form-label small fw-semibold">E-mail</label>
+                <input type="email" class="form-control" id="contatoEmail" placeholder="voce@exemplo.com" required>
+                <div class="invalid-feedback">Informe um e-mail válido.</div>
+              </div>
+              <div class="col-sm-6">
+                <label for="contatoTelefone" class="form-label small fw-semibold">Telefone</label>
+                <input type="tel" class="form-control" id="contatoTelefone" placeholder="(48) 99999-9999" required>
+                <div class="invalid-feedback">Informe um telefone para contato.</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="contatoDestino" class="form-label small fw-semibold">Destino de interesse</label>
+              <select class="form-select" id="contatoDestino" required>
+                <option value="" selected disabled>Selecione um destino...</option>
+                <option value="Praia do Rosa">Praia do Rosa — Imbituba</option>
+                <option value="Beto Carrero World">Beto Carrero World — Penha</option>
+                <option value="Serra do Rio do Rastro">Serra do Rio do Rastro — Bom Jardim da Serra</option>
+                <option value="Balneário Camboriú">Balneário Camboriú</option>
+                <option value="Ilha da Magia">Ilha da Magia — Florianópolis</option>
+                <option value="Vila Germânica">Vila Germânica — Blumenau</option>
+                <option value="Morro da Igreja">Morro da Igreja — Urubici</option>
+                <option value="Praia de Bombinhas">Praia de Bombinhas — Bombinhas</option>
+              </select>
+              <div class="invalid-feedback">Escolha um destino de interesse.</div>
+            </div>
+
+            <div class="mb-0">
+              <label for="contatoMensagem" class="form-label small fw-semibold">Mensagem</label>
+              <textarea class="form-control" id="contatoMensagem" rows="3" placeholder="Conte-nos quando pretende viajar, número de pessoas ou dúvidas..." required></textarea>
+              <div class="invalid-feedback">Escreva uma mensagem com sua solicitação.</div>
+            </div>
+          </div>
+
+          <div class="modal-footer border-dark-subtle">
+            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-accent rounded-pill px-4">
+              <i class="bi bi-send-fill me-1"></i>Enviar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.0.2 Bundle JS (com Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+  <!-- Script personalizado -->
+  <script src="js/script.js"></script>
+</body>
+</html>

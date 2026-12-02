@@ -1,0 +1,428 @@
+/* =========================================================
+   Novo Design: Obsidian & Gold Sunset (Dark Mode + Bootstrap 5.0)
+   Portal de Turismo de Santa Catarina — Descubra SC
+   ========================================================= */
+
+:root {
+  --bg-obsidian: #09090b;
+  --bg-elevated: #111115;
+  --bg-card: #16161c;
+  --bg-card-hover: #1c1c24;
+  --gold: #f59e0b;
+  --gold-light: #fbbf24;
+  --gold-soft: rgba(245, 158, 11, 0.14);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.14);
+  --text-main: #f4f4f5;
+  --text-muted-custom: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-gold: rgba(245, 158, 11, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.07), transparent 32%),
+    radial-gradient(circle at 85% 35%, rgba(45, 212, 191, 0.05), transparent 30%);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .navbar-brand, .display-font {
+  font-family: 'Syne', 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Backgrounds & Utilitários */
+.bg-dark-deep {
+  background-color: var(--bg-obsidian) !important;
+}
+
+.bg-dark-surface {
+  background-color: var(--bg-elevated) !important;
+}
+
+.border-dark-subtle {
+  border-color: var(--border-subtle) !important;
+}
+
+.text-secondary {
+  color: var(--text-muted-custom) !important;
+}
+
+.text-accent {
+  color: var(--gold-light) !important;
+}
+
+.text-teal {
+  color: var(--teal) !important;
+}
+
+.bg-accent-soft {
+  background-color: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold-light);
+}
+
+.section-kicker::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  display: inline-block;
+}
+
+/* Botões */
+.btn-accent {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  border: none;
+  color: #18181b;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  filter: brightness(1.06);
+  color: #09090b;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+}
+
+.btn-outline-accent {
+  color: var(--gold-light);
+  border-color: var(--border-gold);
+  background-color: transparent;
+}
+
+.btn-outline-accent:hover,
+.btn-outline-accent.active {
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
+  color: #09090b;
+  font-weight: 700;
+}
+
+/* Navbar Flutuante Editorial */
+.glass-nav {
+  background-color: rgba(9, 9, 11, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--gold-light), #d97706);
+  color: #09090b;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+}
+
+.navbar-nav .nav-link {
+  color: #d4d4d8;
+  font-weight: 500;
+  font-size: 0.94rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--gold-light);
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+/* Hero Carousel Enquadrado (Estilo Cinema) */
+.hero-wrapper {
+  padding-top: 1.25rem;
+  padding-bottom: 1rem;
+}
+
+.hero-frame {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.hero-img {
+  height: clamp(360px, 60vh, 540px);
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.82) contrast(1.04);
+}
+
+.carousel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 9, 11, 0.92) 0%,
+    rgba(9, 9, 11, 0.68) 48%,
+    rgba(9, 9, 11, 0.2) 100%
+  ),
+  linear-gradient(
+    to top,
+    rgba(9, 9, 11, 0.94) 5%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.hero-caption {
+  left: 0;
+  right: 0;
+  bottom: 2.2rem;
+  z-index: 2;
+  padding-inline: 2rem;
+}
+
+.caption-desc {
+  max-width: 580px;
+  color: #e4e4e7;
+  font-size: clamp(0.92rem, 1.4vw, 1.08rem);
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 28px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.carousel-indicators .active {
+  background-color: var(--gold-light);
+}
+
+/* Métricas em Cartões Minimalistas */
+.stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.stat-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+/* Cards dos Destinos Turísticos */
+.destination-card,
+.video-card,
+.table-card {
+  background-color: var(--bg-card);
+  border-radius: 1.25rem;
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-6px);
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-gold) !important;
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.5);
+}
+
+.card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  margin: 0.65rem 0.65rem 0 0.65rem;
+  border-radius: 0.9rem;
+}
+
+.card-img-wrapper .card-img-top {
+  height: 195px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.destination-card:hover .card-img-top {
+  transform: scale(1.06);
+}
+
+.category-badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  background-color: rgba(9, 9, 11, 0.85);
+  color: var(--gold-light);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(8px);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.rating-badge {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  background-color: rgba(9, 9, 11, 0.88);
+  color: #fde68a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* Seção de Vídeos (Modo Cinema) */
+.video-card {
+  overflow: hidden;
+}
+
+.video-card:hover {
+  border-color: var(--border-gold) !important;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Modal de Informações e Contato (Dark Mode Bootstrap 5.0) */
+.modal-content {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  border-radius: 1.25rem;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+}
+
+.modal-hero-img {
+  max-height: 300px;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+}
+
+.info-tile {
+  background-color: var(--bg-card);
+}
+
+.list-group-item {
+  background-color: var(--bg-card);
+  color: #e4e4e7;
+  border-color: var(--border-subtle);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--bg-obsidian);
+  color: #fafafa;
+  border-color: rgba(255, 255, 255, 0.14);
+  border-radius: 0.65rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #121218;
+  color: #ffffff;
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 0.25rem rgba(245, 158, 11, 0.2);
+}
+
+.form-control::placeholder {
+  color: #71717a;
+}
+
+.form-select option {
+  background-color: var(--bg-elevated);
+  color: #fafafa;
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23fbbf24' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+}
+
+/* Tabela Comparativa Dark */
+.table-dark {
+  --bs-table-bg: #16161c;
+  --bs-table-striped-bg: #1b1b23;
+  --bs-table-hover-bg: rgba(245, 158, 11, 0.1);
+  --bs-table-border-color: rgba(255, 255, 255, 0.08);
+}
+
+.table thead th {
+  background-color: #0e0e13;
+  color: var(--gold-light);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+/* CTA Contato */
+.cta-box {
+  background:
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 50%),
+    radial-gradient(circle at bottom left, rgba(45, 212, 191, 0.08), transparent 45%),
+    var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Rodapé */
+.footer-dark {
+  background-color: #060608;
+}
+
+.social-btn {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4d4d8;
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: var(--bg-card);
+  transition: all 0.2s ease;
+}
+
+.social-btn:hover {
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
+  color: #09090b;
+  transform: translateY(-3px);
+}
+
+/* Responsividade Mobile */
+@media (max-width: 767.98px) {
+  .hero-wrapper {
+    padding-top: 0.75rem;
+  }
+
+  .hero-frame {
+    border-radius: 1rem;
+  }
+
+  .hero-caption {
+    bottom: 1.5rem;
+    padding-inline: 1rem;
+  }
+
+  .hero-caption h1,
+  .hero-caption h2 {
+    font-size: 1.65rem;
+  }
+
+  .caption-desc {
+    font-size: 0.88rem;
+    margin-bottom: 0.75rem !important;
+  }
+}
